@@ -30,7 +30,7 @@ export const certifications: Certification[] = [
     showResume: true,
   },
   {
-    title: "React Native – Mobile App Development (CLI)",
+    title: "React Native - Mobile App Development (CLI)",
     issuer: "Udemy",
     date: "Jul 2025",
     credentialId: "UC-62860e3f-9038-42ac-b75c-7222d781112c",
@@ -73,18 +73,18 @@ export const certifications: Certification[] = [
 
   // --- Academic Certifications ---
   {
-    title: "IELTS – Overall Band Score 6.5",
+    title: "IELTS - Overall Band Score 6.5",
     issuer: "British Council / IDP",
     date: "Apr 2021",
   },
   {
-    title: "Dean’s Honor List – Outstanding Academic Performance",
+    title: "Dean’s Honor List - Outstanding Academic Performance",
     issuer: "Abasyn University Islamabad",
     date: "2018, 2019",
   },
   {
     title:
-      "Academic Excellence – Certificate for Superior Academic Achievement",
+      "Academic Excellence - Certificate for Superior Academic Achievement",
     issuer: "Abasyn University Islamabad",
     date: "2016",
   },

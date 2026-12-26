@@ -9,13 +9,13 @@ export default function Publications() {
   const [showAllPublications, setShowAllPublications] = useState(false);
 
   return (
-    <section id="publications" className="max-w-6xl mx-auto px-6 py-16">
+    <section className="max-w-6xl mx-auto px-6 py-16">
       <motion.h2
         className="text-3xl font-bold mb-12 text-center text-indigo-400"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        Publications
+        Articles
       </motion.h2>
 
       {/* Grid */}

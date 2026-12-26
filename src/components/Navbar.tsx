@@ -9,7 +9,7 @@ const navItems = [
   { id: "achievements", label: "Achievements" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "publications", label: "Publications" },
+  { id: "publications", label: "Articles" },
   { id: "testimonials", label: "Testimonials" },
   { id: "contact", label: "Contact" },
   { id: "resume", label: "Resume", route: "/resume" },

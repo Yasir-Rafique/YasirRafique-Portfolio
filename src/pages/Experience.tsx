@@ -1,6 +1,7 @@
 // src/sections/Experience.tsx
 import { useState } from "react";
 import { motion } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 import { fadeInUp, staggerContainer } from "../utils/animations";
 import { composePortfolio } from "../composition";
 
@@ -21,7 +22,7 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="max-w-6xl mx-auto px-6 py-16">
+    <section className="max-w-6xl mx-auto px-6 py-16">
       <motion.h2
         className="text-3xl font-bold mb-12 text-center text-teal-400"
         initial={{ opacity: 0, y: -20 }}
@@ -42,6 +43,8 @@ export default function Experience() {
             const descToShow = expanded[index]
               ? exp.description
               : exp.description.slice(0, 3);
+            const location = exp.location?.trim();
+            const workType = exp.workType?.trim();
 
             return (
               <motion.div
@@ -59,24 +62,29 @@ export default function Experience() {
                 <div className="absolute -left-3 top-6 w-5 h-5 rounded-full bg-teal-500 border-2 border-gray-900"></div>
 
                 {/* Content */}
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <h3 className="text-xl font-semibold text-white">
                     {exp.role} @ {exp.company}
                   </h3>
                   <p className="text-sm text-gray-400 mb-3">{exp.duration}</p>
 
-                  <div className="flex items-center gap-4 mb-3">
-                    <span className="flex items-center gap-1 text-sm text-gray-400">
-                      {/* location icon */}…{exp.location}
-                    </span>
-                    <span className="flex items-center gap-1 text-sm text-gray-400">
-                      {/* work type icon */}…{exp.workType}
-                    </span>
-                  </div>
+                  {(location || workType) && (
+                    <p className="text-sm text-gray-400 mb-3 break-words">
+                      {location}
+                      {location && workType && (
+                        <span className="mx-2 opacity-60" aria-hidden="true"> | </span>
+                      )}
+                      {workType}
+                    </p>
+                  )}
 
                   <ul className="list-disc pl-5 text-gray-300 space-y-1">
                     {descToShow.map((point, i) => (
-                      <li key={i}>{point}</li>
+                      <li key={i}>
+                        <ReactMarkdown components={{ p: "span" }} skipHtml>
+                          {point}
+                        </ReactMarkdown>
+                      </li>
                     ))}
                   </ul>
 
@@ -95,7 +103,7 @@ export default function Experience() {
                         key={tech}
                         className="text-xs px-2 py-1 rounded bg-gray-800 text-teal-400"
                       >
-                        {tech}
+                        {tech.replace(/^[*_]+|[*_]+$/g, "")}
                       </span>
                     ))}
                   </div>

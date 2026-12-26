@@ -1,18 +1,39 @@
-export const experiences = [
+import type { ProfessionalExperience } from "../domain/models";
+
+export const experiences: ProfessionalExperience[] = [
   {
     role: " Senior Web Backend Developer (Node.js)",
+    id: "experience.find-my-facility",
     company: "Find My Facility (FMF)",
     location: "London, England, United Kingdom",
     workType: "Remote",
-    duration: "January 2024 – Present",
+    duration: "January 2024 - Present",
     description: [
-      "Led end-to-end implementation of **Stripe Connect**, designing scalable payment APIs, webhook architecture, and secure onboarding flows, enabling reliable multi-vendor transactions in production",
-      "Developed and scaled RESTful APIs using Node.js, optimizing backend logic and database queries for improved performances",
-      "Implemented OpenActive standards to enhance data visibility and filtering, ensuring only relevant facilities were displayed",
-      "Integrated **OpenActive** into FMF, making client sessions globally visible and driving a **350%+ growth** to new visitor sessions, with **87% direct traffic**, **9% organic search**, and **4% social engagement**",
-      "Managed **AWS infrastructure** for test and live servers, ensuring high availability and scalability",
+      {
+        text: "Led end-to-end implementation of **Stripe Connect**, designing scalable payment APIs, webhook architecture, and secure onboarding flows, enabling reliable multi-vendor transactions in production",
+        resumePriority: "high",
+      },
+      {
+        text: "Developed and scaled RESTful APIs using Node.js, optimizing backend logic and database queries for improved performances",
+        resumePriority: "high",
+      },
+      {
+        text: "Implemented OpenActive standards to enhance data visibility and filtering, ensuring only relevant facilities were displayed",
+        resumePriority: "portfolio-only",
+      },
+      {
+        text: "Integrated **OpenActive** into FMF, making client sessions globally visible and driving a **350%+ growth** to new visitor sessions, with **87% direct traffic**, **9% organic search**, and **4% social engagement**",
+        resumePriority: "high",
+      },
+      {
+        text: "Managed **AWS infrastructure** for test and live servers, ensuring high availability and scalability",
+        resumePriority: "high",
+      },
       "Integrated third-party APIs (e.g., HubSpot, Imin) to synchronize customer data, streamlining user authentication and CRM processes",
-      "Enhanced search functionality with advanced filters (e.g., sports type, price, age range), **increasing app re-engagement by 30%**",
+      {
+        text: "Enhanced search functionality with advanced filters (e.g., sports type, price, age range), **increasing app re-engagement by 30%**",
+        resumePriority: "high",
+      },
       "**Introduced a 'Featured' tagging system** to prioritize high-value facilities in search results, driving customer engagement and revenue",
       "Connected user authentication and CRM systems via APIs, improving customer onboarding and data synchronization",
     ],
@@ -28,22 +49,37 @@ export const experiences = [
       "agora",
       "Stripe**",
     ],
-    logo: "",
   },
   {
     role: " Web Backend Developer (Node.js)",
+    id: "experience.helply",
     company: "Helply",
     location: "United Arab Emirates, UAE",
     workType: "Remote",
-    duration: "January 2023 – December 2023",
+    duration: "January 2023 - December 2023",
     description: [
-      "Supported platform growth to 196+ active users, 561+ bookings, and 12+ onboarded therapists by optimizing backend performance and integrating scalable third-party services",
-      "Implemented a **modular architecture for APIs**, enabling faster feature integration and easier maintenance",
-      "Integrated **third-party services like Stripe for payments and Agora** for real time communication, enhancing app functionality",
-      "Optimized server-side logic and database queries, **reducing API response times by 30%** and improving user experience",
+      {
+        text: "Supported platform growth to 196+ active users, 561+ bookings, and 12+ onboarded therapists by optimizing backend performance and integrating scalable third-party services",
+        resumePriority: "high",
+      },
+      {
+        text: "Implemented a **modular architecture for APIs**, enabling faster feature integration and easier maintenance",
+        resumePriority: "high",
+      },
+      {
+        text: "Integrated **third-party services like Stripe for payments and Agora** for real time communication, enhancing app functionality",
+        resumePriority: "high",
+      },
+      {
+        text: "Optimized server-side logic and database queries, **reducing API response times by 30%** and improving user experience",
+        resumePriority: "high",
+      },
       "Created comprehensive API documentation using Postman, streamlining collaboration and development workflows",
       "**Delivered the first native mental health app tailored for the UAE market**, addressing local user needs and improving access to mental health services",
-      "Enhanced development efficiency through modular architecture and detailed documentation, reducing bugs and accelerating launch timelines.",
+      {
+        text: "Enhanced development efficiency through modular architecture and detailed documentation, reducing bugs and accelerating launch timelines.",
+        resumePriority: "portfolio-only",
+      },
       "Contributed to future plans for launching the app in the native UAE language, ensuring broader accessibility and user adoption",
     ],
     stack: [
@@ -55,22 +91,37 @@ export const experiences = [
       "agora",
       "Stripe**",
     ],
-    logo: "",
   },
   {
     role: " Web Backend Developer (Node.js)",
+    id: "experience.signator",
     company: "Signator",
     location: "United Arab Emirates, UAE",
     workType: "Remote",
-    duration: "January 2021 – December 2022",
+    duration: "January 2021 - December 2022",
     description: [
-      "Developed and maintained backend functionalities for an AI-powered resume builder, leveraging Node.js, Express.js, and MongoDB",
+      {
+        text: "Developed and maintained backend functionalities for an AI-powered resume builder, leveraging Node.js, Express.js, and MongoDB",
+        resumePriority: "high",
+      },
       "Designed and implemented robust APIs for **user profiling**, resume creation, data management, ensuring seamless communication between frontend and backend systems",
-      "**Integrated Puppeteer** for automated, high-quality PDF generation, delivering professional and ATS-friendly resumes and cover letters",
-      "Built secure data storage solutions to ensure user privacy and compliance with data protection regulations",
+      {
+        text: "**Integrated Puppeteer** for automated, high-quality PDF generation, delivering professional and ATS-friendly resumes and cover letters",
+        resumePriority: "high",
+      },
+      {
+        text: "Built secure data storage solutions to ensure user privacy and compliance with data protection regulations",
+        resumePriority: "high",
+      },
       "Contributed to innovative features like **AI-driven customization** (tailoring resumes to job descriptions) and shareable HTML portfolios with custom URLs",
-      "Delivered a unique **AI-powered resume builder** that stands out in the market, offering tailored resumes and cover letters for higher ATS compatibility",
-      "Automated PDF generation using Puppeteer, reducing manual effort and ensuring polished, professional outputs for users",
+      {
+        text: "Delivered a unique **AI-powered resume builder** that stands out in the market, offering tailored resumes and cover letters for higher ATS compatibility",
+        resumePriority: "portfolio-only",
+      },
+      {
+        text: "Automated PDF generation using Puppeteer, reducing manual effort and ensuring polished, professional outputs for users",
+        resumePriority: "portfolio-only",
+      },
       "Enhanced user experience with shareable links for resumes and portfolios, simplifying document sharing via email, LinkedIn, and other platforms",
     ],
     stack: [
@@ -81,16 +132,19 @@ export const experiences = [
       "API Development",
       "Problem Solving**",
     ],
-    logo: "",
   },
   {
     role: "Full-Stack Developer (Node.js focused)",
+    id: "experience.qjump",
     company: "QJump",
     location: "Dubai, UAE",
     workType: "Remote",
-    duration: "July 2020 – December 2020",
+    duration: "July 2020 - December 2020",
     description: [
-      "Developed and maintained web application as a Full-Stack Developer handling both frontend and backend tasks",
+      {
+        text: "Developed and maintained web application as a Full-Stack Developer handling both frontend and backend tasks",
+        resumePriority: "high",
+      },
       "**Fixed bugs** and implemented new functionalities to **enhance system performance** and user experience",
       "Built and managed systems using Node.js, Express.js, and MongoDB",
     ],
@@ -103,14 +157,13 @@ export const experiences = [
       "Express.js",
       "Cascading Style Sheets (CSS)**",
     ],
-    logo: "",
   },
   // {
   //   role: "Web Developer Internship",
   //   company: "KodeAlpha",
   //   location: "Islamabad, Pakistan",
   //   workType: "Onsite",
-  //   duration: "July 2018 – August 2018",
+  //   duration: "July 2018 - August 2018",
   //   description: [
   //     "Developed and maintained the company website and management systems using PHP (Laravel), MySQL, HTML, CSS, and Bootstrap.",
   //     "Led the **development of KodeAlpha Website** and Hospital Management System, ensuring seamless functionality and user-friendly interfaces.",
@@ -131,7 +184,7 @@ export const experiences = [
   //   company: "Hexacrew Software Solutions",
   //   location: "Rawalpindi, Pakistan",
   //   workType: "Onsite",
-  //   duration: "May 2018 – June 2018",
+  //   duration: "May 2018 - June 2018",
   //   description: [
   //     "Project: Mr.Cod Restaurant Management System",
   //     "Developed and maintained the Restaurant Management System using PHP (Laravel), MySQL, HTML, CSS, and Bootstrap to streamline order processing and restaurant operations.",

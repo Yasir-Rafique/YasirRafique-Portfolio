@@ -15,6 +15,15 @@ export interface Experience extends DomainEntity<"experience"> {
   logoAssetId?: EntityId<"asset">;
 }
 
+export type ExperienceAchievement = string | {
+  text: string;
+  resumePriority?: "high" | "normal" | "portfolio-only";
+};
+
+export type ProfessionalExperience = Omit<Experience, "description"> & {
+  description: ExperienceAchievement[];
+};
+
 export interface Project extends DomainEntity<"project"> {
   category: "Personal" | "Experience" | "GitHub";
   title: string;

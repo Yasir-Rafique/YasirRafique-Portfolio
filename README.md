@@ -9,12 +9,12 @@ This portfolio is built with **React + TypeScript + TailwindCSS**, deployed on *
 
 ## ✨ Features
 
-- 🎨 **Modern UI/UX** – Clean, minimal, and responsive design
-- 🌗 **Dark Mode** – Seamless light/dark theme toggle
-- 🌀 **Particle Background** – Interactive animated background
-- ⚡ **Blazing Fast** – Built with Vite for lightning-fast performance
-- ☁️ **Cloudflare Pages** – Deployed on a global edge network
-- 📊 **Visitor Analytics** – Tracks portfolio visits (invisibly)
+- 🎨 **Modern UI/UX** - Clean, minimal, and responsive design
+- 🌗 **Dark Mode** - Seamless light/dark theme toggle
+- 🌀 **Particle Background** - Interactive animated background
+- ⚡ **Blazing Fast** - Built with Vite for lightning-fast performance
+- ☁️ **Cloudflare Pages** - Deployed on a global edge network
+- 📊 **Visitor Analytics** - Tracks portfolio visits (invisibly)
 
 ---
 

@@ -42,7 +42,7 @@ export const projects = {
     // },
     // {
     //   title: "DATA-IO",
-    //   role: "Freelance Lead Backend Developer | Year 2023 – 2024",
+    //   role: "Freelance Lead Backend Developer | Year 2023 - 2024",
     //   description:
     //     "Designed and developed backend functionalities using Node.js and Python, ensuring scalability and performance. Managed A2 server hosting, optimizing deployment and server configurations. Led database architecture and frontend development, ensuring seamless data flow and system efficiency. Integrated SQL, JavaScript, and Bootstrap for a responsive and structured platform. Improved system reliability through backend optimizations and structured API implementations.",
     //   resumeBio:

@@ -100,7 +100,7 @@ function EducationEntry({ item }: { item: AcademicEducation }) {
   return (
     <AcademicEntry
       title={[item.degree, item.classification].filter(Boolean).join(" - ")}
-      date={[item.start, item.end].filter(Boolean).join("–")}
+      date={[item.start, item.end].filter(Boolean).join("-")}
       context={item.institution}
       location={item.location}
       short={item.details.join(" ").length < 300}

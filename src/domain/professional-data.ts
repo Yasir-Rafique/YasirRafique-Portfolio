@@ -8,18 +8,13 @@ import { getAsset } from "./assets";
 import type {
   Certification,
   Education,
-  Experience,
   Product,
   Project,
   Publication,
   Skill,
 } from "./models";
 
-const experienceIds = ["find-my-facility", "helply", "signator", "qjump"] as const;
-export const experiences: Experience[] = sourceExperiences.map((item, index) => ({
-  ...item,
-  id: `experience.${experienceIds[index]}` as Experience["id"],
-}));
+export const experiences = sourceExperiences;
 
 const projectIds: Record<keyof typeof sourceProjects, Project["id"][]> = {
   Personal: ["project.scribelens", "project.tunnin"],

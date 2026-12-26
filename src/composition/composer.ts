@@ -14,7 +14,8 @@ import {
   publications as canonicalPublications,
   skills as canonicalSkills,
 } from "../domain/professional-data";
-import { getProfile, type ProfileId } from "./profile-registry";
+import type { ProfessionalExperience } from "../domain/models";
+import { getProfile, resumeAchievementLimits, resumeExcludedExperienceIds, type ProfileId } from "./profile-registry";
 import { getResume, type ResumeId, type ProfessionalResumeId } from "./resume-registry";
 import { composeAcademicCv, type AcademicCvViewModel } from "./academic-cv";
 import type {
@@ -26,20 +27,32 @@ import type {
   ResumeViewModel,
 } from "./view-models";
 
-const experiences: ExperienceViewModel[] = canonicalExperiences.map((item) => ({
-  role: item.role,
-  company: item.company,
-  location: item.location,
-  workType: item.workType,
-  duration: item.duration,
-  description: item.description,
-  stack: item.stack,
-  logo: item.logoAssetId ? getAsset(item.logoAssetId).path : "",
-}));
+function composeExperience(item: ProfessionalExperience, forResume = false): ExperienceViewModel {
+  const { id, logoAssetId, description, ...fields } = item;
+  const points = description.map(point =>
+    typeof point === "string" ? { text: point, resumePriority: "normal" } : point,
+  );
+  let selected = points;
+  if (forResume) {
+    const high = points.filter(point => point.resumePriority === "high");
+    const normal = points.filter(point =>
+      !point.resumePriority || point.resumePriority === "normal",
+    );
+    const limit = resumeAchievementLimits[id] ?? points.length;
+    const chosen = new Set([...high, ...normal].slice(0, limit));
+    selected = points.filter(point => chosen.has(point));
+  }
+  return {
+    ...fields,
+    description: selected.map(point => point.text),
+    logo: logoAssetId ? getAsset(logoAssetId).path : "",
+  };
+}
 
-const singaporeExperiences: ExperienceViewModel[] = experiencesSingapore.map(
-  (item) => ({ ...item }),
-);
+const experienceVariants = {
+  default: canonicalExperiences,
+  singapore: experiencesSingapore,
+};
 
 const projects = Object.fromEntries(
   Object.entries(canonicalProjects).map(([category, items]) => [
@@ -103,6 +116,10 @@ const certifications: CertificationViewModel[] = canonicalCertifications.map(
 );
 
 export function composePortfolio(profileId: ProfileId = "default"): PortfolioViewModel {
+  return composeProfile(profileId, false);
+}
+
+function composeProfile(profileId: ProfileId, forResume: boolean): PortfolioViewModel {
   const profile = getProfile(profileId);
   const includes = (section: (typeof profile.includedSections)[number]) =>
     profile.includedSections.includes(section);
@@ -112,11 +129,11 @@ export function composePortfolio(profileId: ProfileId = "default"): PortfolioVie
     title: profile.title,
     description: profile.description,
     summary: profile.summary,
-    experiences: !includes("experience")
-      ? []
-      : profile.filters.experienceVariant === "singapore"
-        ? singaporeExperiences
-        : experiences,
+    experiences: includes("experience")
+      ? experienceVariants[profile.filters.experienceVariant]
+          .filter(item => !forResume || !resumeExcludedExperienceIds.has(item.id))
+          .map(item => composeExperience(item, forResume))
+      : [],
     projects: includes("projects")
       ? projects
       : { Personal: [], Experience: [], GitHub: [] },
@@ -132,7 +149,7 @@ export function composePortfolio(profileId: ProfileId = "default"): PortfolioVie
     certifications: includes("certifications") ? certifications : [],
     achievements: includes("achievements") ? achievements : [],
     speaking: includes("speaking") ? speaking : [],
-    interests: includes("interests") ? interests : [],
+    interests: !forResume && includes("interests") ? interests : [],
     latest,
     techStack,
     profileImage: { src: assets.profile.path, alt: assets.profile.alt },
@@ -147,7 +164,7 @@ export function composeResume(resumeId: ResumeId = "default"): ResumeViewModel |
   const resume = getResume(resumeId);
   if (resume.id === "phd-academic") return composeAcademicCv(resume.outputFilename, resume.sectionOrder);
   const profile = getProfile(resume.profileId);
-  const portfolio = composePortfolio(profile.id);
+  const portfolio = composeProfile(profile.id, true);
   const onlyResumeHighlights = profile.filters.resumeHighlightsOnly;
   const included = <Item extends { showResume?: boolean }>(items: Item[]) =>
     onlyResumeHighlights ? items.filter((item) => item.showResume === true) : items;

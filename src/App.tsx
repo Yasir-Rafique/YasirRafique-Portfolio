@@ -30,7 +30,7 @@ export default function App() {
 
   return (
     <>
-      {location.pathname !== "/resume/phd-academic" && <BackgroundLayout />}
+      {!isResume && <BackgroundLayout />}
       <div className="min-h-screen">
         {/* Show full navbar except on resume & testimonial */}
         {!isResume && !isTestimonial && <Navbar />}

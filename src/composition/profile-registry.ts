@@ -23,6 +23,15 @@ export type ProfileSection =
   | "speaking"
   | "interests";
 
+export const resumeExcludedExperienceIds = new Set(["experience.qjump"]);
+
+export const resumeAchievementLimits: Record<string, number> = {
+  "experience.find-my-facility": 5,
+  "experience.helply": 4,
+  "experience.signator": 3,
+  "experience.qjump": 1,
+};
+
 export interface ProfileConfiguration {
   id: ProfileId;
   title: string;

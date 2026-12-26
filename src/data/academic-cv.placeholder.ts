@@ -42,7 +42,7 @@ export const academicCvPlaceholder: AcademicCvData = {
     ],
   },
   researchProfile:
-    "Software engineer and independent researcher with 6+ years of professional experience designing and developing production software systems. Research experience includes controlled empirical evaluation of Retrieval-Augmented Generation architectures, with a sole-authored manuscript submitted to ECIR 2027 and under review, alongside prior MSc and undergraduate research projects. Research interests centre on software engineering, autonomous and AI-assisted software engineering, empirical evaluation, and assurance of AI-enabled systems.",
+    "Software engineer and independent researcher with 6+ years of professional experience designing and developing production software systems. Research experience includes controlled empirical evaluation of Retrieval-Augmented Generation architectures, with a sole-authored manuscript currently under review at the CHOMPS workshop at EACL 2027, alongside prior MSc and undergraduate research projects. Research interests centre on software engineering, autonomous and AI-assisted software engineering, empirical evaluation, and assurance of AI-enabled systems.",
   researchInterests: [
     "Software Engineering",
     "Autonomous & AI-Assisted Software Engineering",
@@ -127,9 +127,8 @@ export const academicCvPlaceholder: AcademicCvData = {
           id: "publication.rag-architecture-manuscript",
           authors: "Muhammad Yasir Rafique",
           title:
-            "Choosing the Right RAG Architecture for Knowledge Assistants: A Controlled Study of Quality, Efficiency, and Engineering Cost",
-          platform:
-            "Manuscript submitted to the European Conference on Information Retrieval (ECIR 2027)",
+            "Retrieval Complexity and Answer Reliability in RAG: A Controlled Study of Institutional Knowledge Assistants",
+          platform: "Manuscript submitted to the CHOMPS workshop at EACL 2027",
           status: "Under review",
           description: "",
         },
@@ -208,7 +207,7 @@ export const academicCvPlaceholder: AcademicCvData = {
       date: "2025-Present",
       description: "",
       bullets: [
-        "Developed an initial document-grounded RAG knowledge assistant for context-grounded question answering; architectural questions encountered during development directly motivated the subsequent controlled RAG architecture study submitted to ECIR 2027.",
+        "Developed an initial document-grounded RAG knowledge assistant for context-grounded question answering; architectural questions encountered during development directly motivated the subsequent controlled RAG architecture study.",
         "Currently extending ScribeLens toward a broader institutional knowledge-assistant system, applying lessons from the empirical RAG architecture study.",
       ],
       stack: [],
